@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "osteorisk"
+version = "1.0.0"
+description = "MRI-based career-ending bone-stress-injury risk prediction for athletes"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Arnav Pande" }]
+dependencies = [
+    "numpy", "pandas", "scipy", "scikit-image", "scikit-learn",
+    "nibabel", "SimpleITK", "pydantic>=2", "matplotlib",
+    "fastapi", "uvicorn[standard]", "shap",
+]
+
+[project.optional-dependencies]
+deep = ["torch", "monai"]  # 3-D U-Net training
+
+[tool.setuptools]
+packages = ["data", "imaging", "ml", "api"]
+py-modules = ["constants", "exceptions"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

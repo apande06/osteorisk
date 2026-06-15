@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  pipeline:
+    name: Pipeline — compile + end-to-end (torch-free)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Compile-check all Python
+        run: python -m compileall -q constants.py exceptions.py data imaging ml api
+
+      - name: Install torch-free dependencies
+        run: pip install numpy pandas scipy scikit-image scikit-learn nibabel SimpleITK "pydantic>=2" matplotlib
+
+      - name: Generate synthetic cohort
+        run: python data/simulator.py
+
+      - name: Build splits + dataset QA
+        run: python data/dataset.py
+
+      - name: Train risk model
+        run: python ml/risk_model.py
+
+      - name: Evaluate + leaderboard
+        run: python ml/evaluation.py
+
+      - name: Assert pipeline produced metrics
+        run: >
+          python -c "import json,sys;
+          m=json.load(open('reports/benchmark_metrics.json'));
+          assert m['segmentation']['mean_dice'] > 0.8, m;
+          assert m['risk']['auc'] > 0.6, m;
+          print('CI metrics OK:', {'dice': round(m['segmentation']['mean_dice'],3), 'auc': round(m['risk']['auc'],3)})"

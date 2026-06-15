@@ -1,0 +1,22 @@
+# OsteoRisk dependencies.
+#
+# The torch-free core (simulator, dataset/QA, classical segmentation, biomarker
+# extraction, risk model, evaluation, API) runs on everything below EXCEPT
+# torch/monai. Those two are only needed to train the 3-D U-Net and are optional.
+
+numpy
+pandas
+scipy
+scikit-image
+scikit-learn
+nibabel
+SimpleITK
+pydantic>=2
+matplotlib
+fastapi
+uvicorn[standard]
+shap
+
+# --- optional: 3-D U-Net training (segmentation deep model) ---
+# torch
+# monai

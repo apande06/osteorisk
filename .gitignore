@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.env
+
+# Generated dataset (regenerate with `python data/simulator.py`) — NIfTI is large
+datasets/osteorisk-synth/images/
+datasets/osteorisk-synth/labels/
+datasets/osteorisk-synth/*.csv
+
+# Model artifacts + reports (regenerable)
+models/*.pkl
+models/*.pt
+models/*.json
+reports/*.png
+reports/*.pdf
+reports/*.json
+
+# Keep tracked placeholders + the generated leaderboard
+!models/.gitkeep
+!reports/.gitkeep
+!benchmark/LEADERBOARD.md
+
+# Jupyter / OS / editors
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
