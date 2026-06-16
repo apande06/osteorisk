@@ -63,10 +63,10 @@ U-Net is provided for real-world generalization.)
 - **Medical imaging / dataset construction** — 3-D MRI segmentation, a documented
   **3D Slicer / ITK-SNAP** [labeling protocol](LABELING_PROTOCOL.md), subject-level
   splits, and automated dataset QA (`data/dataset.py`).
-- **Open CV/ML research** — a modality-agnostic 3-D segmentation framework shipped
-  as an **open dataset + public benchmark + reproducible models**, with rigorous,
-  leakage-free evaluation — and literature-grounded methods (Fredericson 1995;
-  Warden 2014; Gabbett 2016; U-Net 2015/2016; SHAP 2017).
+- **Open datasets, benchmarks & models** — a modality-agnostic 3-D computer-vision
+  segmentation framework with subject-level, leakage-free evaluation and
+  literature-grounded methods (Fredericson 1995; Warden 2014; Gabbett 2016;
+  U-Net 2015/2016; SHAP 2017) — the open, reproducible style of CV/ML research.
 
 ## Architecture
 ```
